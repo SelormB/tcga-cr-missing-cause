@@ -1,0 +1,62 @@
+LUAD: 487 patients, 16911 expressed genes (of 20531); deaths 177: cancer 107, other 35, unknown 35
+stage strata: early=384, late=103
+median age 66; median follow-up 1.8 years
+
+1. Five-year cancer-specific cumulative incidence (95% bootstrap CI, B=1000)
+   EM (proposed)          0.443  (0.376, 0.515)
+   unknown -> censored    0.387  (0.321, 0.459)
+   unknown dropped        0.412  (0.342, 0.488)
+   unknown -> cancer      0.471  (0.405, 0.545)
+   EM: unknown-cause deaths attributed to cancer on average 0.72 (range 0.00-1.00)
+
+2. Other-cause mortality relative to the US general population (rho; 1 = same as people of the same age, sex, year)
+   years 0-2: 1.94  (1.22, 2.75)
+   years 2-5: 1.85  (0.92, 2.89)
+   years 5-+: 0.46  (0.00, 1.79)
+   expected natural deaths from the life table 26.8; estimated other-cause deaths 44.9
+
+3. Genome-wide screen (16911 genes, stage-stratified rank score, BH FDR 10%)
+   EM      discoveries   616   shared with EM 616
+   CENSOR  discoveries   183   shared with EM 176
+   DROP    discoveries   260   shared with EM 252
+   CANCER  discoveries   409   shared with EM 394
+   permutation check, top 100: median log10(perm p / formula p) = -0.03, max |.| 0.64 (formula p floored at 1/B)
+   top 15 genes (EM): z > 0 means higher expression -> more cancer deaths than expected
+     TLE1         z  +4.91  p 9.2e-07  perm p 5.0e-06  q 0.015  (q if unknown censored 0.075)
+     DKK1         z  +4.69  p 2.8e-06  perm p 5.0e-06  q 0.023  (q if unknown censored 0.073)
+     OIP5         z  +4.54  p 5.6e-06  perm p 5.0e-06  q 0.024  (q if unknown censored 0.050)
+     INPP5J       z  -4.48  p 7.6e-06  perm p 1.0e-05  q 0.024  (q if unknown censored 0.074)
+     USP4         z  -4.41  p 1.0e-05  perm p 5.0e-06  q 0.024  (q if unknown censored 0.034)
+     ANLN         z  +4.39  p 1.1e-05  perm p 1.5e-05  q 0.024  (q if unknown censored 0.074)
+     PLK1         z  +4.38  p 1.2e-05  perm p 2.0e-05  q 0.024  (q if unknown censored 0.074)
+     SLC25A42     z  -4.33  p 1.5e-05  perm p 1.5e-05  q 0.024  (q if unknown censored 0.068)
+     ECT2         z  +4.33  p 1.5e-05  perm p 1.0e-05  q 0.024  (q if unknown censored 0.092)
+     CCNA2        z  +4.32  p 1.5e-05  perm p 1.5e-05  q 0.024  (q if unknown censored 0.078)
+     PRC1         z  +4.31  p 1.7e-05  perm p 2.0e-05  q 0.024  (q if unknown censored 0.074)
+     PLEKHB1      z  -4.29  p 1.7e-05  perm p 3.0e-05  q 0.024  (q if unknown censored 0.079)
+     KIF14        z  +4.25  p 2.1e-05  perm p 1.5e-05  q 0.024  (q if unknown censored 0.074)
+     SLC47A1      z  -4.25  p 2.2e-05  perm p 1.5e-05  q 0.024  (q if unknown censored 0.078)
+     RGS20        z  +4.24  p 2.2e-05  perm p 5.0e-06  q 0.024  (q if unknown censored 0.095)
+
+4. Sensitivity: unknown causes missing not at random (delta = odds multiplier that an
+   unknown-cause death was a cancer death; 1 = MAR)
+   delta 0.25: 5y incidence 0.406; discoveries 557 (shared with MAR 481); top-20 overlap 12/20
+   delta 0.50: 5y incidence 0.427; discoveries 783 (shared with MAR 582); top-20 overlap 15/20
+   delta 1.00: 5y incidence 0.443; discoveries 616 (shared with MAR 616); top-20 overlap 20/20
+   delta 2.00: 5y incidence 0.455; discoveries 578 (shared with MAR 565); top-20 overlap 18/20
+   delta 4.00: 5y incidence 0.462; discoveries 427 (shared with MAR 422); top-20 overlap 17/20
+
+5. Five-year cancer death risk, high vs low expression (median split; 95% bootstrap CI).
+   These genes were chosen because they scored highest, so the differences are optimistic.
+   TLE1         low 0.368  high 0.523  difference +0.155 (+0.036, +0.284)
+   DKK1         low 0.343  high 0.558  difference +0.215 (+0.061, +0.343)
+   OIP5         low 0.401  high 0.486  difference +0.085 (-0.055, +0.198)
+   INPP5J       low 0.530  high 0.353  difference -0.177 (-0.285, -0.050)
+   USP4         low 0.557  high 0.320  difference -0.237 (-0.360, -0.103)
+   ANLN         low 0.371  high 0.515  difference +0.145 (+0.009, +0.280)
+   PLK1         low 0.368  high 0.519  difference +0.151 (+0.020, +0.280)
+   SLC25A42     low 0.557  high 0.333  difference -0.224 (-0.362, -0.085)
+   ECT2         low 0.385  high 0.496  difference +0.111 (-0.037, +0.237)
+   CCNA2        low 0.361  high 0.517  difference +0.156 (+0.017, +0.291)
+
+DONE LUAD

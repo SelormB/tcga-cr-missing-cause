@@ -1,0 +1,13 @@
+# Conda environment for the Python parts (R is used from the cluster module; see README).
+# conda env create -f environment.yml   (GPU: the jax[cuda12] wheel needs an NVIDIA driver >= 525)
+name: tcga_cr
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pip
+  - pip:
+      - "jax[cuda12]"

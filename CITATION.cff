@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Nonparametric competing risks with a missing cause of death: EM, genome-wide screening and machine learning in TCGA"
+type: software
+authors:
+  - family-names: Buaka
+    given-names: Selorm
+    affiliation: "University of Northern Colorado"
+    orcid: "https://orcid.org/0009-0005-3991-4859"
+repository-code: "https://github.com/SelormB/tcga-cr-missing-cause"
+date-released: 2026-12-02
+keywords:
+  - competing risks
+  - missing cause of death
+  - EM algorithm
+  - nonparametric statistics
+  - high-dimensional inference
+  - false discovery rate
+  - random survival forests
+  - GPU computing
+  - TCGA

@@ -1,0 +1,62 @@
+LUSC: 474 patients, 17096 expressed genes (of 20531); deaths 203: cancer 82, other 72, unknown 49
+stage strata: early=386, late=88
+median age 68; median follow-up 1.8 years
+
+1. Five-year cancer-specific cumulative incidence (95% bootstrap CI, B=1000)
+   EM (proposed)          0.304  (0.241, 0.368)
+   unknown -> censored    0.243  (0.193, 0.297)
+   unknown dropped        0.269  (0.213, 0.331)
+   unknown -> cancer      0.353  (0.296, 0.414)
+   EM: unknown-cause deaths attributed to cancer on average 0.61 (range 0.11-1.00)
+
+2. Other-cause mortality relative to the US general population (rho; 1 = same as people of the same age, sex, year)
+   years 0-2: 3.47  (2.51, 4.49)
+   years 2-5: 1.48  (0.85, 2.35)
+   years 5-+: 1.60  (0.76, 3.06)
+   expected natural deaths from the life table 37.9; estimated other-cause deaths 91.1
+
+3. Genome-wide screen (17096 genes, stage-stratified rank score, BH FDR 10%)
+   EM      discoveries     0   shared with EM 0
+   CENSOR  discoveries    11   shared with EM 0
+   DROP    discoveries    10   shared with EM 0
+   CANCER  discoveries     0   shared with EM 0
+   permutation check, top 100: median log10(perm p / formula p) = -0.02, max |.| 0.11 (formula p floored at 1/B)
+   top 15 genes (EM): z > 0 means higher expression -> more cancer deaths than expected
+     SMAD5OS      z  -3.98  p 6.8e-05  perm p 7.0e-05  q 0.525  (q if unknown censored 0.060)
+     CD9          z  -3.82  p 1.3e-04  perm p 1.2e-04  q 0.525  (q if unknown censored 0.073)
+     GPRIN1       z  +3.75  p 1.8e-04  perm p 1.6e-04  q 0.525  (q if unknown censored 0.143)
+     VAV2         z  +3.75  p 1.8e-04  perm p 2.0e-04  q 0.525  (q if unknown censored 0.060)
+     SGK1         z  -3.69  p 2.3e-04  perm p 2.4e-04  q 0.525  (q if unknown censored 0.118)
+     ABL2         z  +3.67  p 2.5e-04  perm p 1.9e-04  q 0.525  (q if unknown censored 0.224)
+     LMO4         z  -3.65  p 2.7e-04  perm p 2.6e-04  q 0.525  (q if unknown censored 0.048)
+     ZNF350       z  +3.62  p 2.9e-04  perm p 2.6e-04  q 0.525  (q if unknown censored 0.158)
+     SLC9A9       z  -3.60  p 3.1e-04  perm p 2.7e-04  q 0.525  (q if unknown censored 0.085)
+     CHEK2        z  -3.58  p 3.5e-04  perm p 3.2e-04  q 0.525  (q if unknown censored 0.077)
+     REP15        z  +3.55  p 3.9e-04  perm p 3.2e-04  q 0.525  (q if unknown censored 0.315)
+     MME          z  +3.52  p 4.4e-04  perm p 4.5e-04  q 0.525  (q if unknown censored 0.292)
+     PRDX2        z  -3.49  p 4.8e-04  perm p 4.8e-04  q 0.525  (q if unknown censored 0.077)
+     RGMA         z  -3.49  p 4.9e-04  perm p 4.6e-04  q 0.525  (q if unknown censored 0.077)
+     GLTP         z  -3.45  p 5.7e-04  perm p 5.0e-04  q 0.525  (q if unknown censored 0.089)
+
+4. Sensitivity: unknown causes missing not at random (delta = odds multiplier that an
+   unknown-cause death was a cancer death; 1 = MAR)
+   delta 0.25: 5y incidence 0.254; discoveries 2 (shared with MAR 0); top-20 overlap 12/20
+   delta 0.50: 5y incidence 0.277; discoveries 0 (shared with MAR 0); top-20 overlap 14/20
+   delta 1.00: 5y incidence 0.304; discoveries 0 (shared with MAR 0); top-20 overlap 20/20
+   delta 2.00: 5y incidence 0.324; discoveries 0 (shared with MAR 0); top-20 overlap 18/20
+   delta 4.00: 5y incidence 0.337; discoveries 0 (shared with MAR 0); top-20 overlap 15/20
+
+5. Five-year cancer death risk, high vs low expression (median split; 95% bootstrap CI).
+   These genes were chosen because they scored highest, so the differences are optimistic.
+   SMAD5OS      low 0.391  high 0.208  difference -0.183 (-0.296, -0.049)
+   CD9          low 0.397  high 0.189  difference -0.208 (-0.307, -0.061)
+   GPRIN1       low 0.213  high 0.390  difference +0.177 (+0.065, +0.277)
+   VAV2         low 0.196  high 0.429  difference +0.233 (+0.117, +0.351)
+   SGK1         low 0.368  high 0.217  difference -0.151 (-0.258, -0.026)
+   ABL2         low 0.250  high 0.355  difference +0.105 (-0.012, +0.216)
+   LMO4         low 0.407  high 0.186  difference -0.220 (-0.343, -0.103)
+   ZNF350       low 0.239  high 0.348  difference +0.109 (-0.002, +0.226)
+   SLC9A9       low 0.371  high 0.228  difference -0.143 (-0.249, -0.028)
+   CHEK2        low 0.371  high 0.232  difference -0.139 (-0.244, -0.028)
+
+DONE LUSC

@@ -1,0 +1,62 @@
+HNSC: 513 patients, 16760 expressed genes (of 20531); deaths 216: cancer 128, other 63, unknown 25
+stage strata: early=107, late=406
+median age 61; median follow-up 1.8 years
+
+1. Five-year cancer-specific cumulative incidence (95% bootstrap CI, B=1000)
+   EM (proposed)          0.369  (0.315, 0.430)
+   unknown -> censored    0.336  (0.283, 0.396)
+   unknown dropped        0.346  (0.291, 0.407)
+   unknown -> cancer      0.383  (0.329, 0.444)
+   EM: unknown-cause deaths attributed to cancer on average 0.66 (range 0.00-0.97)
+
+2. Other-cause mortality relative to the US general population (rho; 1 = same as people of the same age, sex, year)
+   years 0-2: 3.12  (2.25, 4.16)
+   years 2-5: 2.11  (1.09, 3.34)
+   years 5-+: 3.62  (1.99, 6.31)
+   expected natural deaths from the life table 24.7; estimated other-cause deaths 71.6
+
+3. Genome-wide screen (16760 genes, stage-stratified rank score, BH FDR 10%)
+   EM      discoveries  1010   shared with EM 1010
+   CENSOR  discoveries  1002   shared with EM 806
+   DROP    discoveries  1188   shared with EM 909
+   CANCER  discoveries   740   shared with EM 711
+   permutation check, top 100: median log10(perm p / formula p) = -0.00, max |.| 0.46 (formula p floored at 1/B)
+   top 15 genes (EM): z > 0 means higher expression -> more cancer deaths than expected
+     FGD3         z  -5.29  p 1.2e-07  perm p 5.0e-06  q 0.002  (q if unknown censored 0.005)
+     POLR2C       z  +4.87  p 1.1e-06  perm p 5.0e-06  q 0.006  (q if unknown censored 0.017)
+     ZNF266       z  -4.82  p 1.5e-06  perm p 5.0e-06  q 0.006  (q if unknown censored 0.007)
+     BLK          z  -4.77  p 1.9e-06  perm p 5.0e-06  q 0.006  (q if unknown censored 0.005)
+     EPHX3        z  -4.75  p 2.0e-06  perm p 5.0e-06  q 0.006  (q if unknown censored 0.005)
+     CAMK2N1      z  +4.74  p 2.2e-06  perm p 5.0e-06  q 0.006  (q if unknown censored 0.005)
+     LRRC16B      z  -4.61  p 4.0e-06  perm p 5.0e-06  q 0.010  (q if unknown censored 0.009)
+     FUNDC2P2     z  +4.55  p 5.3e-06  perm p 1.0e-05  q 0.010  (q if unknown censored 0.005)
+     WNT7A        z  +4.52  p 6.2e-06  perm p 1.0e-05  q 0.010  (q if unknown censored 0.015)
+     CD19         z  -4.51  p 6.5e-06  perm p 1.0e-05  q 0.010  (q if unknown censored 0.010)
+     MS4A1        z  -4.50  p 6.7e-06  perm p 1.0e-05  q 0.010  (q if unknown censored 0.015)
+     FCRL1        z  -4.49  p 7.0e-06  perm p 1.0e-05  q 0.010  (q if unknown censored 0.015)
+     PGK1         z  +4.47  p 7.9e-06  perm p 5.0e-06  q 0.010  (q if unknown censored 0.017)
+     CCDC88C      z  -4.42  p 9.8e-06  perm p 1.5e-05  q 0.011  (q if unknown censored 0.006)
+     SLC7A6OS     z  +4.41  p 1.0e-05  perm p 2.5e-05  q 0.011  (q if unknown censored 0.021)
+
+4. Sensitivity: unknown causes missing not at random (delta = odds multiplier that an
+   unknown-cause death was a cancer death; 1 = MAR)
+   delta 0.25: 5y incidence 0.353; discoveries 1007 (shared with MAR 914); top-20 overlap 18/20
+   delta 0.50: 5y incidence 0.362; discoveries 941 (shared with MAR 909); top-20 overlap 19/20
+   delta 1.00: 5y incidence 0.369; discoveries 1010 (shared with MAR 1010); top-20 overlap 20/20
+   delta 2.00: 5y incidence 0.374; discoveries 1023 (shared with MAR 959); top-20 overlap 17/20
+   delta 4.00: 5y incidence 0.378; discoveries 1000 (shared with MAR 904); top-20 overlap 16/20
+
+5. Five-year cancer death risk, high vs low expression (median split; 95% bootstrap CI).
+   These genes were chosen because they scored highest, so the differences are optimistic.
+   FGD3         low 0.425  high 0.305  difference -0.120 (-0.239, -0.006)
+   POLR2C       low 0.284  high 0.452  difference +0.168 (+0.060, +0.284)
+   ZNF266       low 0.474  high 0.251  difference -0.223 (-0.325, -0.104)
+   BLK          low 0.425  high 0.316  difference -0.109 (-0.222, -0.018)
+   EPHX3        low 0.439  high 0.304  difference -0.135 (-0.243, -0.023)
+   CAMK2N1      low 0.293  high 0.450  difference +0.157 (+0.026, +0.279)
+   LRRC16B      low 0.443  high 0.293  difference -0.150 (-0.264, -0.035)
+   FUNDC2P2     low 0.287  high 0.455  difference +0.169 (+0.062, +0.269)
+   WNT7A        low 0.306  high 0.429  difference +0.123 (+0.001, +0.227)
+   CD19         low 0.448  high 0.288  difference -0.160 (-0.271, -0.058)
+
+DONE HNSC
