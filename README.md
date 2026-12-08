@@ -403,7 +403,7 @@ Everything runs from the job scripts in `slurm/`, written for CU Boulder Alpine.
 
 1. **Clone into your home folder** (the scripts expect `~/tcga_cr`):
    ```
-   git clone https://github.com/SelormBuaka/tcga-cr-missing-cause.git ~/tcga_cr
+   git clone https://github.com/SelormB/tcga-cr-missing-cause.git ~/tcga_cr
    ```
 2. **Create the Python environment:** `conda env create -f ~/tcga_cr/environment.yml`. R 4.4 comes from the cluster module; the scripts install `survival`, `data.table`, `readxl` and `randomForestSRC` into your user library. Exact versions used: `results/software_versions.txt`.
 3. **Run the stages in order.** Outputs go to `/projects/$USER/tcga_cr`.
@@ -453,7 +453,7 @@ Everything runs from the job scripts in `slurm/`, written for CU Boulder Alpine.
 
 Citation metadata are in [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button).
 
-> Buaka, S. (2026). *Nonparametric competing risks with a missing cause of death: EM, genome-wide screening and machine learning in TCGA* [Computer software]. https://github.com/SelormBuaka/tcga-cr-missing-cause
+> Buaka, S. (2026). *Nonparametric competing risks with a missing cause of death: EM, genome-wide screening and machine learning in TCGA* [Computer software]. https://github.com/SelormB/tcga-cr-missing-cause
 
 ---
 

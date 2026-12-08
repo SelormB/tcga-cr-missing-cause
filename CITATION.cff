@@ -7,7 +7,7 @@ authors:
     given-names: Selorm
     affiliation: "University of Northern Colorado"
     orcid: "https://orcid.org/0009-0005-3991-4859"
-repository-code: "https://github.com/SelormBuaka/tcga-cr-missing-cause"
+repository-code: "https://github.com/SelormB/tcga-cr-missing-cause"
 date-released: 2026-12-02
 keywords:
   - competing risks
